@@ -7,7 +7,7 @@
 <title>Calendrier de l'Avent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ui:"Segoe UI","Open Sans",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -118,6 +118,107 @@ main{position:relative;z-index:3;max-width:720px;margin:0 auto;padding:max(70px,
 .err .ic::before{content:"";position:absolute;left:12%;right:12%;top:4%;height:45%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.05))}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* surprises des lundis : diapo « PowerPoint fait maison » (transition, WordArt, cliparts, texte défilant) */
+@property --okA{syntax:"<angle>";inherits:false;initial-value:90deg}
+@property --okB{syntax:"<percentage>";inherits:false;initial-value:10%}
+.ok{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#c4102b;
+  padding:max(16px,env(safe-area-inset-top)) 16px calc(54px + env(safe-area-inset-bottom));
+  font-family:"Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive}
+@keyframes okFade{from{opacity:0}}
+@keyframes okOut{to{opacity:0;transform:scale(1.04)}}
+/* transitions d'entrée, tirées au hasard : forme étoile, roue 4 rayons, stores */
+.ok.tr-etoile{animation:okEtoile .9s ease-in backwards}
+@keyframes okEtoile{from{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%)}
+  to{clip-path:polygon(50% -190%,108.8% -30.9%,278.3% -24.2%,145.1% 80.9%,191.1% 244.2%,50% 150%,-91.1% 244.2%,-45.1% 80.9%,-178.3% -24.2%,-8.8% -30.9%)}}
+.ok.tr-roue{-webkit-mask:repeating-conic-gradient(#000 0 var(--okA),transparent 0 90deg);mask:repeating-conic-gradient(#000 0 var(--okA),transparent 0 90deg);animation:okRoue .9s linear backwards}
+@keyframes okRoue{from{--okA:0deg}to{--okA:90deg}}
+.ok.tr-stores{-webkit-mask:repeating-linear-gradient(#000 0 var(--okB),transparent 0 10%);mask:repeating-linear-gradient(#000 0 var(--okB),transparent 0 10%);animation:okStores .8s linear backwards}
+@keyframes okStores{from{--okB:0%}to{--okB:10%}}
+/* sortie : zoom + rotation */
+.ok.bye{animation:okBye .55s ease-in both}
+@keyframes okBye{to{opacity:0;transform:scale(0) rotate(540deg)}}
+.ok-bg{position:absolute;left:50%;top:38%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;
+  background:repeating-conic-gradient(#d0122e 0 10deg,#0c7f3e 10deg 20deg);animation:okSpin 50s linear infinite}
+@keyframes okSpin{to{transform:rotate(360deg)}}
+.ok-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.ok-in{position:relative;z-index:2;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ok-stage{position:relative;width:min(70vw,340px,calc(38dvh * var(--r,1)));aspect-ratio:var(--r,1);margin-bottom:22px}
+/* photo : entrée en spirale puis « bascule » */
+.ok-pic{position:relative;z-index:1;width:100%;height:100%;animation:okSpirale 1.3s .55s cubic-bezier(.25,.8,.35,1) both}
+@keyframes okSpirale{0%{opacity:0;transform:translate(-80vw,60vh) rotate(-900deg) scale(.05)}12%{opacity:1}}
+.ok-frame{position:relative;width:100%;height:100%;padding:6px;background:#fff;border:5px solid #ffd400;transform:rotate(-4deg);
+  box-shadow:0 0 0 3px #000,11px 11px 0 3px #000;animation:okBascule 1.6s 2s ease-in-out infinite}
+@keyframes okBascule{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.ok-frame .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#7a0c1c}
+.ok-frame img{width:100%;height:100%;object-fit:cover;display:block}
+/* cliparts (emojis) façon GIF saccadé */
+.ok-e{position:absolute;z-index:2;line-height:1;pointer-events:none;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.55))}
+.ok-e.tourne{animation:okHop .01s var(--d) both,okTourne 1.2s var(--d) steps(8) infinite}
+.ok-e.saute{animation:okHop .01s var(--d) both,okSaute .5s var(--d) steps(2) infinite alternate}
+.ok-e.clignote{animation:okHop .01s var(--d) both,okClig .7s var(--d) steps(1) infinite}
+.ok-e.danse{animation:okHop .01s var(--d) both,okDanse .6s var(--d) steps(1) infinite}
+@keyframes okHop{from{opacity:0}}
+@keyframes okTourne{to{transform:rotate(360deg)}}
+@keyframes okSaute{to{transform:translateY(-14px)}}
+@keyframes okClig{50%{opacity:0}}
+@keyframes okDanse{0%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+/* titre WordArt arc-en-ciel qui ondule */
+.ok-t{line-height:1.1}
+.ok-l1{display:block;font-size:clamp(34px,10.5vw,60px);font-weight:700;letter-spacing:.01em}
+.ok-w{display:inline-block;white-space:nowrap}
+.ok-c{display:inline-block;animation:okTombe .55s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(1.5s + var(--i) * .07s)}
+@keyframes okTombe{from{opacity:0;transform:translateY(-120px) rotate(-200deg) scale(2.2)}}
+.ok-c b{display:inline-block;color:var(--c);animation:okVague 1s ease-in-out infinite;animation-delay:calc(var(--i) * -.1s);
+  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,3px 3px 0 #000,4px 4px 0 #000,5px 5px 0 #000,6px 6px 0 #000}
+@keyframes okVague{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+/* zone de texte jaune, effet « machine à écrire » */
+.ok-l2{display:inline-block;max-width:100%;margin-top:16px;padding:7px 14px 9px;background:#fff95a;border:3px solid #000;box-shadow:7px 7px 0 #000;
+  color:#1428d8;font-size:clamp(18px,5.3vw,26px);font-weight:700;line-height:1.3;transform:rotate(-2deg);animation:okHop .01s var(--t0) both}
+.ok-k{animation:okTape .01s both;animation-delay:calc(var(--t0) + .2s + var(--k) * .035s)}
+@keyframes okTape{from{visibility:hidden}}
+.ok-bang{color:#e00000}
+.ok-bang .ok-k{font-style:normal;animation-name:okTape,okClig;animation-duration:.01s,.5s;animation-timing-function:linear,steps(1);
+  animation-iteration-count:1,infinite;animation-fill-mode:both,none;animation-delay:calc(var(--t0) + .2s + var(--k) * .035s),var(--t1)}
+.ok-go{margin-top:24px;min-width:180px;height:36px;font:700 15px "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;animation:okHop .01s var(--t1) both}
+/* texte défilant en bas */
+.ok-mq{position:absolute;left:0;right:0;bottom:0;z-index:4;height:calc(38px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);overflow:hidden;white-space:nowrap;
+  background:#0a1fa8;border-top:4px solid #ffd400;color:#fff200;font-size:18px;font-weight:700;line-height:34px;animation:okHop .01s 1.2s both}
+.ok-mq span{display:inline-block;padding-left:100%;animation:okDefile 16s 1.2s linear infinite}
+@keyframes okDefile{to{transform:translateX(-100%)}}
+@media (max-height:520px){.ok{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  .ok-stage{width:min(70vw,340px,calc(28dvh * var(--r,1)));margin-bottom:12px}.ok-l1{font-size:min(10.5vw,11dvh)}
+  .ok-l2{margin-top:8px;padding:4px 12px 6px;font-size:min(5.3vw,5dvh)}.ok-go{margin-top:12px}}
+.ok-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 2e temps (Clairo) : le texte s'efface, une bulle de BD sort de sa bouche */
+.ok.talk .ok-t{opacity:0;animation:okEnvol .5s ease-in both}
+@keyframes okEnvol{from{opacity:1;transform:none}to{opacity:0;transform:translateY(70vh) rotate(25deg)}}
+.ok.talk .ok-go{animation:okSwap 1.9s both}
+@keyframes okSwap{0%{opacity:1}20%,75%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.ok.talk .ok-pic{z-index:3}
+.ok-say{position:absolute;inset:0;z-index:4;display:none;pointer-events:none;transform-origin:var(--x) var(--y)}
+.ok.talk .ok-say{display:block;animation:okSay .6s .3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes okSay{from{opacity:0;transform:scale(0)}}
+.ok-say .bub{position:absolute;top:68%;left:50%;width:min(80vw,300px);margin-left:calc(min(80vw,300px) / -2);padding:11px 16px 13px;
+  background:#fff;border:3px solid #111;border-radius:28px;box-shadow:5px 6px 0 rgba(0,0,0,.35);color:#111;text-align:center;
+  font:700 clamp(17px,4.9vw,21px)/1.25 "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;animation:okWob .45s 1.1s ease-in-out 2}
+.ok-say .bub b{color:#d10000}
+.ok-say .tail{position:absolute;left:var(--x);top:var(--y);width:34px;height:calc(68% - var(--y) + 3px);margin-left:-3px}
+@keyframes okWob{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+/* Père Fouettard */
+.pf{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;cursor:pointer;
+  background:rgba(0,0,0,.84);animation:okFade .15s both}
+.pf::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,0,0,0) 35%,rgba(255,0,0,.5) 100%);animation:pfPulse 1.4s ease-in-out infinite}
+@keyframes pfPulse{50%{opacity:.3}}
+.pf.bye{animation:okOut .3s ease-in both}
+.pf-card{position:relative;width:min(86vw,380px);padding:12px 12px 14px;border-radius:6px;background:#fff;text-align:center;transform:rotate(-2deg);
+  box-shadow:0 0 0 4px #e00000,0 24px 60px rgba(0,0,0,.6);animation:pfSlam .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pfSlam{0%{opacity:0;transform:scale(2.6) rotate(8deg)}60%{opacity:1}}
+.pf-card img{display:block;width:100%;max-height:44dvh;object-fit:cover;border-radius:3px}
+.pf-t{font-family:"Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;font-weight:700;color:#e00000;line-height:1.05}
+.pf-t1{font-size:clamp(28px,min(11vw,9dvh),52px);margin-bottom:8px;animation:pfShake .5s .55s ease-in-out 3}
+.pf-t2{font-size:clamp(19px,min(7vw,6dvh),32px);margin-top:10px}
+@keyframes pfShake{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.ok,.ok *,.pf,.pf *,.pf::before{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.bauble,.bulb,.bokeh,.bubble,.ico.today .orbi,.prog i::after{animation:none}#snow{display:none}}
 </style>
 </head>
@@ -275,7 +376,8 @@ function mountDebug(){
   function lbl(){ba.textContent=forceAll?"Verrouiller":"Tout débloquer"}lbl();
   di.addEventListener("change",function(){override=di.value||null;if(override)sset("date",override);else sdel("date");changed()});
   ba.addEventListener("click",function(){forceAll=!forceAll;sset("all",forceAll?"1":"0");lbl();changed()});
-  document.getElementById("dbg-reset").addEventListener("click",function(){opened={};sset("opened","{}");changed()});
+  document.getElementById("dbg-reset").addEventListener("click",function(){opened={};sset("opened","{}");
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+"seen-")===0)localStorage.removeItem(k)})}catch(e){}changed()});
   document.getElementById("dbg-real").addEventListener("click",function(){override=null;sdel("date");di.value="";changed()});
   document.getElementById("dbg-clear").addEventListener("click",function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+"cover-")===0)localStorage.removeItem(k)})}catch(e){}location.reload()});
 }
@@ -286,6 +388,7 @@ return {
   YEAR:YEAR,TEST:TEST,DATA:DATA,today:today,unlocked:unlocked,isToday:isToday,daysUntil:daysUntil,statusText:statusText,
   isOpened:function(d){return !!opened[d]},
   markOpened:function(d){opened[d]=1;sset("opened",JSON.stringify(opened))},
+  seen:function(k){return sget("seen-"+k)==="1"},markSeen:function(k){sset("seen-"+k,"1")},
   fillCover:fillCover,onChange:function(f){listeners.push(f)},mountDebug:mountDebug
 };
 })();
@@ -353,7 +456,7 @@ function render(){
 }
 var lastFocus=null;
 function show(html){lastFocus=document.activeElement;win.innerHTML=html;win.classList.remove("shake");layer.classList.add("open");
-  win.querySelectorAll("[data-close]").forEach(function(x){x.addEventListener("click",close)});var f=win.querySelector(".btn");if(f)f.focus()}
+  win.querySelectorAll("[data-close]").forEach(function(x){x.addEventListener("click",close)});var f=win.querySelector(".btn[data-close]")||win.querySelector(".btn");if(f)f.focus()}
 function close(){layer.classList.remove("open");win.innerHTML="";if(lastFocus)lastFocus.focus()}
 layer.addEventListener("click",function(e){if(e.target===layer)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&layer.classList.contains("open"))close()});
@@ -373,12 +476,108 @@ function openFile(d,first){
       p+=Math.random()*13+4;if(p>=100){pb.style.width="100%";pt.textContent="Terminé.";setTimeout(function(){render();player(d,it)},300);return}
       pb.style.width=p+"%";pt.textContent="Temps restant : environ "+Math.max(1,Math.ceil((100-p)/45))+" seconde"+((100-p)>45?"s":"");setTimeout(step,90+Math.random()*120)};
     ADV.fillCover(document.createElement("div"),d,false);
+    var sv=SURPRISES[d];if(sv&&!ADV.seen(sv.key))new Image().src=sv.img;
     setTimeout(step,200);
   } else player(d,it);
 }
+/* ---------- surprises des lundis (case du 1er et du 2e lundi de décembre) ---------- */
+var SURPRISES=(function(){
+  var lundis=[],s={};
+  for(var d=1;d<=25;d++)if(new Date(ADV.YEAR,11,d).getDay()===1)lundis.push(d);
+  s[lundis[0]]={key:"oklou",img:"noel.png",r:2048/1934,title:"Oklou de Noël",text:"te souhaite un joyeux mois de décembre",bangs:3,btn:"Merci Oklou ! 🎄"};
+  s[lundis[1]]={key:"clairo",img:"noel2.png",r:1036/776,title:"Clairo de Noël",text:"te souhaite un bon lundi",bangs:2,btn:"Merci Clairo ! 🎄",
+    say:{x:55,y:51,btn:"Au secours ! 😱",text:"Attention, le Père Fouettard rôde dans les parages !!!",html:"Attention, le <b>Père Fouettard</b> rôde dans les parages&nbsp;!!!"}};
+  return s;
+})();
+function confetti(cv){
+  // pluie d'emojis, volontairement saccadée (12 images/s, comme un vieux GIF)
+  var x=cv.getContext("2d"),w,h,dpr=Math.min(2,window.devicePixelRatio||1),P=[],T=[],tm=0;
+  function rs(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener("resize",rs);
+  var E=["❄️","⭐","🎄","🎁","✨","🎅","❤️","🔔"];
+  function add(px,py,a,v,g,dr){P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:g,dr:dr,r:(Math.random()-.5)*.8,vr:(Math.random()-.5)*.05,
+    s:18+Math.random()*18,e:E[Math.random()*E.length|0],ph:Math.random()*6.3})}
+  function burst(px,py,n,a0,sp){for(var i=0;i<n;i++)add(px,py,a0==null?Math.random()*6.283:a0+(Math.random()-.5)*sp,5+Math.random()*(a0==null?10:16),.2,.955)}
+  T.push(setTimeout(function(){burst(w/2,h*.36,45)},1800));
+  T.push(setTimeout(function(){burst(-10,h*.9,25,-1.05,.7);burst(w+10,h*.9,25,-2.09,.7)},3000));
+  function step(){tm++;if(P.length<70&&Math.random()<.1)add(Math.random()*w,-24,Math.PI/2,1,.025,.985);
+    for(var i=P.length-1;i>=0;i--){var p=P[i];p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;p.x+=p.vx+Math.sin(tm*.04+p.ph)*.6;p.y+=p.vy;p.r+=p.vr;
+      if(p.y>h+40||p.x<-80||p.x>w+80)P.splice(i,1)}}
+  function draw(){x.clearRect(0,0,w,h);x.textAlign="center";x.textBaseline="middle";
+    P.forEach(function(p){x.save();x.translate(p.x,p.y);x.rotate(p.r);x.font=Math.round(p.s)+'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';x.fillText(p.e,0,0);x.restore()})}
+  var iv=setInterval(function(){for(var i=0;i<5;i++)step();draw()},83);
+  return function(){clearInterval(iv);T.forEach(clearTimeout);removeEventListener("resize",rs)};
+}
+function surprise(cfg,done){
+  var bangs=new Array(cfg.bangs+1).join("!"),msg=cfg.title+" "+cfg.text+" "+bangs,n=0,k=0;
+  // titre WordArt : une couleur d'arc-en-ciel par lettre
+  var RAINBOW=["#ff2b2b","#ff9a00","#ffe600","#3ddc3d","#2aa6ff","#c25bff"];
+  var l1=cfg.title.split(" ").map(function(w){return '<span class="ok-w">'+w.split("").map(function(c){var i=n++;
+    return '<span class="ok-c" style="--i:'+i+'"><b style="--c:'+RAINBOW[i%RAINBOW.length]+'">'+c+'</b></span>'}).join("")+'</span>'}).join(" ");
+  // phrase tapée lettre par lettre
+  var l2=cfg.text.split("").map(function(c){return c===" "?" ":'<span class="ok-k" style="--k:'+(k++)+'">'+c+'</span>'}).join("")+
+    '&nbsp;<span class="ok-bang">'+bangs.split("").map(function(){return '<i class="ok-k" style="--k:'+(k++)+'">!</i>'}).join("")+'</span>';
+  var t0=1.5+n*.07+.25,t1=t0+.2+k*.035+.1;
+  // cliparts autour de la photo : [emoji, x %, y %, taille, effet, apparition]
+  var sp=[["⭐",-15,-10,34,"tourne",.9],["🎄",99,-8,40,"saute",1.1],["✨",104,60,30,"clignote",1.3],["🎅",-18,64,40,"danse",1.5],["❄️",45,-19,28,"tourne",1.7],["🎁",82,95,34,"saute",1.9]].map(function(e){
+    return '<span class="ok-e '+e[4]+'" style="left:'+e[1]+'%;top:'+e[2]+'%;font-size:'+e[3]+'px;--d:'+e[5]+'s">'+e[0]+'</span>'}).join("");
+  var mq=new Array(4).join("🎄 "+msg.toUpperCase()+" ⭐ ");
+  // bulle de BD (Clairo) : sa pointe part de la bouche (x,y en % de la photo)
+  var say=cfg.say?'<div class="ok-say" style="--x:'+cfg.say.x+'%;--y:'+cfg.say.y+'%"><div class="bub">'+cfg.say.html+'</div>'+
+    '<svg class="tail" viewBox="0 0 34 60" preserveAspectRatio="none"><path d="M3 0L15 60H33Z" fill="#fff"/>'+
+    '<path d="M15 60L3 0L33 60" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>':"";
+  var TR=["etoile","roue","stores"],ov=document.createElement("div");
+  ov.className="ok tr-"+TR[Math.random()*TR.length|0];ov.style.cssText="--t0:"+t0.toFixed(2)+"s;--t1:"+t1.toFixed(2)+"s";
+  ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",msg);
+  ov.innerHTML='<div class="ok-bg" aria-hidden="true"></div><canvas class="ok-fx" aria-hidden="true"></canvas><span class="ok-live" aria-live="polite"></span><div class="ok-in">'+
+    '<div class="ok-stage" aria-hidden="true" style="--r:'+cfg.r.toFixed(4)+'"><div class="ok-pic"><div class="ok-frame"><div class="ph"><img alt="" src="'+cfg.img+'"></div>'+say+'</div></div>'+sp+'</div>'+
+    '<div class="ok-t" aria-hidden="true"><span class="ok-l1">'+l1+'</span><span class="ok-l2">'+l2+'</span></div>'+
+    '<button class="btn ok-go">'+cfg.btn+'</button></div><div class="ok-mq" aria-hidden="true"><span>'+mq+'</span></div>';
+  ov.querySelector("img").onerror=function(){ov.querySelector(".ok-stage").style.display="none"};
+  document.body.appendChild(ov);
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stop=calm?function(){}:confetti(ov.querySelector(".ok-fx")),go=ov.querySelector(".ok-go"),fin=false,ready=false,talk=false;
+  // les clics ne comptent qu'une fois l'animation en cours terminée
+  function wait(ms){ready=false;setTimeout(function(){ready=true},calm?0:ms)}
+  function next(){
+    if(!ready||fin)return;
+    if(cfg.say&&!talk){talk=true;wait(1900);ov.classList.add("talk");ov.querySelector(".ok-live").textContent=cfg.say.text;
+      setTimeout(function(){go.textContent=cfg.say.btn},calm?0:400);return}
+    end();
+  }
+  function key(e){if(e.key==="Escape")end();else if(e.key==="Tab"){e.preventDefault();go.focus()}}
+  function end(){if(fin)return;fin=true;document.removeEventListener("keydown",key);ov.classList.add("bye");
+    setTimeout(function(){stop();ov.remove();var g=grid.children[0];if(g)g.focus({preventScroll:true});if(done)done();pfArm()},calm?0:560)}
+  wait((t1+.3)*1000);
+  ov.addEventListener("click",next);document.addEventListener("keydown",key);
+  go.focus({preventScroll:true});
+}
+/* ---------- Père Fouettard : une fois le message de Clairo vu, chaque clic a une petite chance de le faire surgir ---------- */
+var PF={imgs:["perefouettard.png","perefouettard2.png","perefouettard3.png","perefouettard4.png"],chance:.1},pfPics=null;
+function pfOn(){return ADV.seen("clairo")}
+function pfArm(){if(pfPics||!pfOn())return;pfPics=PF.imgs.map(function(src){var i=new Image();i.src=src;return i})}
+function fouettard(src){
+  var pf=document.createElement("div"),can=false,fin=false;pf.className="pf";
+  pf.setAttribute("role","alertdialog");pf.setAttribute("aria-modal","true");pf.setAttribute("aria-label","Attention, voici le Père Fouettard");
+  pf.innerHTML='<div class="pf-card"><div class="pf-t pf-t1">ATTENTION</div><img alt="" src="'+src+'"><div class="pf-t pf-t2">VOICI LE PÈRE FOUETTARD</div></div>';
+  document.body.appendChild(pf);
+  setTimeout(function(){can=true},700);
+  function bye(){if(!can||fin)return;fin=true;document.removeEventListener("keydown",key,true);pf.classList.add("bye");setTimeout(function(){pf.remove()},300)}
+  function key(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();can=true;bye()}else if(e.key==="Tab")e.preventDefault()}
+  pf.addEventListener("click",bye);document.addEventListener("keydown",key,true);
+}
+document.addEventListener("click",function(){
+  if(!pfOn()||document.querySelector(".ok,.pf")||Math.random()>=PF.chance)return;
+  pfArm();
+  var ok=pfPics.filter(function(i){return i.complete&&i.naturalWidth>0});
+  if(ok.length)fouettard(ok[Math.random()*ok.length|0].src);
+});
 function player(d,it){
+  var sv=SURPRISES[d];
+  if(sv&&!ADV.seen(sv.key)){ADV.markSeen(sv.key);close();return surprise(sv,function(){player(d,it)})}
   var tr=it.type==="track",kind=!it.type?"":(tr?"Morceau du jour · ":(d===25?"":"Album du week-end · "));
-  show(bar(kind+(d===25?"25 décembre · Bonus":d+" décembre"))+'<div class="body"><div class="cover" id="cv"></div><div class="meta"><div class="al"></div><div class="ar"></div><div class="fr" style="font-size:12.5px;color:#5b6b78;margin-top:3px"></div><p class="tx"></p></div></div><div class="foot"><button class="btn" data-close>Fermer</button></div>');
+  show(bar(kind+(d===25?"25 décembre · Bonus":d+" décembre"))+'<div class="body"><div class="cover" id="cv"></div><div class="meta"><div class="al"></div><div class="ar"></div><div class="fr" style="font-size:12.5px;color:#5b6b78;margin-top:3px"></div><p class="tx"></p></div></div><div class="foot">'+(sv?'<button class="btn" id="replay">🎅 Revoir le message</button>':'')+'<button class="btn" data-close>Fermer</button></div>');
+  if(sv)document.getElementById("replay").addEventListener("click",function(){close();surprise(sv,function(){player(d,it)})});
   win.querySelector(".al").textContent=tr?it.track:it.album;
   win.querySelector(".fr").textContent=tr&&it.from?"Extrait de : "+it.from:"";
   win.querySelector(".ar").textContent=it.artist+(it.year?" · "+it.year:"");
@@ -389,7 +588,7 @@ document.getElementById("start").addEventListener("click",function(){
   var t=ADV.today(),d=t.getMonth()===11&&t.getFullYear()===ADV.YEAR?Math.min(t.getDate(),25):1;
   var el=grid.children[d-1];el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();
 });
-ADV.onChange(render);ADV.mountDebug();deco();render();
+ADV.onChange(render);ADV.mountDebug();deco();render();pfArm();
 })();
 </script>
 </body>
