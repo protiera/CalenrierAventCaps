@@ -213,11 +213,63 @@ main{position:relative;z-index:3;max-width:720px;margin:0 auto;padding:max(70px,
 .pf-card{position:relative;width:min(86vw,380px);padding:12px 12px 14px;border-radius:6px;background:#fff;text-align:center;transform:rotate(-2deg);
   box-shadow:0 0 0 4px #e00000,0 24px 60px rgba(0,0,0,.6);animation:pfSlam .55s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pfSlam{0%{opacity:0;transform:scale(2.6) rotate(8deg)}60%{opacity:1}}
-.pf-card img{display:block;width:100%;max-height:44dvh;object-fit:cover;border-radius:3px}
+.pf-card img{display:block;width:100%;max-height:44dvh;object-fit:cover;object-position:50% 22%;border-radius:3px}
 .pf-t{font-family:"Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;font-weight:700;color:#e00000;line-height:1.05}
 .pf-t1{font-size:clamp(28px,min(11vw,9dvh),52px);margin-bottom:8px;animation:pfShake .5s .55s ease-in-out 3}
 .pf-t2{font-size:clamp(19px,min(7vw,6dvh),32px);margin-top:10px}
 @keyframes pfShake{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* le Père Fouettard a boulotté l'album : son message, puis le mini-jeu TapeFouettard.exe */
+.pfa{flex-direction:column}
+.pf-hint{position:relative;margin-top:22px;color:#fff;font:700 15px "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;text-shadow:0 2px 4px #000;
+  animation:okHop .01s .8s both,okClig 1s .8s steps(1) infinite}
+@media (max-height:520px){.pf-hint{display:none}}
+.pfj-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(86vw,380px)}
+.pfj .pf-card{width:100%}
+.pfj .pf-card img{max-height:34dvh}
+.pfj-bub{position:relative;width:100%;margin-top:24px;padding:12px 16px 14px;background:#fff;border:3px solid #000;border-radius:24px;box-shadow:6px 7px 0 rgba(0,0,0,.45);
+  font:700 clamp(16px,4.6vw,20px)/1.3 "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;color:#111;text-align:left;
+  transform-origin:68% -24px;animation:okSay .45s .6s cubic-bezier(.2,1.5,.4,1) both}
+.pfj-bub .tail{position:absolute;left:64%;top:-24px;width:30px;height:27px}
+.pfj-ps{display:block;margin-top:8px;color:#d10000}
+.pfj-k{animation:okTape .01s both;animation-delay:calc(.9s + var(--k) * .028s)}
+.pfj-go{margin-top:20px;min-width:230px;height:38px;font:700 16px "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;animation:okHop .01s var(--te) both}
+.pfj.skip .pfj-k,.pfj.skip .pfj-go,.pfj.skip .pfj-bub{animation:none}
+@media (max-height:520px){.pfj .pf-t1{display:none}.pfj .pf-card img{max-height:34dvh}.pfj-bub{margin-top:18px;font-size:15px}.pfj-go{margin-top:12px}}
+.pfg{cursor:default}
+.pfg-win{position:relative;z-index:1;max-width:440px}
+.pfg .body{padding:12px;-webkit-user-select:none;user-select:none}
+.pfg-top{font:700 15px/1.3 "Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;color:#1e3f5a;text-align:center}
+.pfg-hud{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font:700 13px "Comic Sans MS","Comic Sans","Comic Neue",cursive;color:#333}
+.pfg-life{flex:1;height:14px;border:1px solid #8a9aa8;border-radius:3px;background:linear-gradient(#e9edf0,#fafbfc);overflow:hidden}
+.pfg-life i{display:block;height:100%;width:100%;background:linear-gradient(#ff9a8a 0%,#e0241b 50%,#b3130b 51%,#e8503f 100%);transition:width .25s}
+.pfg-say{height:26px;line-height:26px;text-align:center;font:700 18px "Comic Sans MS","Comic Sans","Comic Neue",cursive;color:#d10000}
+.pfg-say span{display:inline-block;animation:pfgSay .3s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes pfgSay{from{transform:scale(.3) rotate(-8deg)}}
+.pfg-board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;width:min(100%,52dvh);margin:0 auto;padding:18px 10px 6px;border-radius:4px;overflow:hidden;
+  background:linear-gradient(#9fd8f3,#e6f7ff 55%,#fff);border:1px solid #9fb6c6;touch-action:manipulation}
+.pfg-hole{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}
+.pfg-hole:focus{outline:none}.pfg-hole:focus-visible{outline:2px dashed #1e5a8a;outline-offset:2px}
+.pfg-hole::before{content:"";position:absolute;left:3%;right:3%;bottom:3%;height:30%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,#0b141d 48%,#2d4256 72%,#ffffff 74%);box-shadow:0 2px 0 #c9e6f5}
+.pfg-mask{position:absolute;left:0;right:0;top:-30%;bottom:18%;overflow:hidden;pointer-events:none}
+.pfg-mole{position:absolute;left:13%;width:74%;aspect-ratio:1;bottom:0;border-radius:50%;border:3px solid #000;
+  background:#bbb url(perefouettard4.png) 39% 31%/284% auto no-repeat;transform:translateY(112%);transition:transform .13s ease-out}
+.pfg-hole.up .pfg-mole{transform:translateY(6%)}
+.pfg-hole.hit .pfg-mole{transform:translateY(26%) scale(1.12,.68);filter:sepia(1) saturate(4) hue-rotate(-30deg);transition-duration:.05s}
+.pfg-ham{position:absolute;z-index:5;font-size:46px;line-height:1;margin:-34px 0 0 -12px;pointer-events:none;transform-origin:82% 86%;animation:pfgHam .35s ease-in both}
+@keyframes pfgHam{0%{transform:rotate(50deg)}40%{transform:rotate(-30deg)}55%{transform:rotate(-22deg)}100%{transform:rotate(-26deg);opacity:0}}
+.pfg-pow{position:absolute;z-index:6;pointer-events:none;white-space:nowrap;font:700 27px "Comic Sans MS","Comic Sans","Comic Neue",cursive;color:#ffe600;
+  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000,4px 4px 0 #000;animation:pfgPow .7s ease-out both}
+@keyframes pfgPow{0%{opacity:0;transform:translate(-50%,-110%) rotate(var(--r)) scale(.3)}20%{opacity:1;transform:translate(-50%,-110%) rotate(var(--r)) scale(1.25)}
+  100%{opacity:0;transform:translate(-50%,-190%) rotate(var(--r)) scale(1)}}
+.pfg-ko{position:relative;width:140px;height:140px;margin:14px auto 0}
+.pfg-koh{position:absolute;inset:0;border-radius:50%;border:3px solid #000;background:#bbb url(perefouettard4.png) 39% 31%/284% auto no-repeat;animation:pfgKo 1.2s ease-in-out infinite}
+@keyframes pfgKo{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.pfg-zz{position:absolute;left:50%;top:-18px;width:40px;margin-left:-20px;font-size:34px;line-height:1;text-align:center;animation:okTourne 1s steps(8) infinite}
+.pfg-wt{margin:14px 0 4px;font:700 17px/1.35 "Comic Sans MS","Comic Sans","Comic Neue",cursive;color:#b3130b;text-align:center}
+.pfg-cd{font-size:64px;line-height:1.1;text-align:center;animation:pfgCd 1s cubic-bezier(.2,1.6,.4,1) both,okTourne 1.6s 1s linear infinite}
+@keyframes pfgCd{from{transform:translateY(-90px) scale(0)}}
+.pfg-ws{margin:6px 0 4px;font:700 15px "Comic Sans MS","Comic Sans","Comic Neue",cursive;color:#1e5a8a;text-align:center}
 @media (prefers-reduced-motion:reduce){.ok,.ok *,.pf,.pf *,.pf::before{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.bauble,.bulb,.bokeh,.bubble,.ico.today .orbi,.prog i::after{animation:none}#snow{display:none}}
 </style>
@@ -377,7 +429,7 @@ function mountDebug(){
   di.addEventListener("change",function(){override=di.value||null;if(override)sset("date",override);else sdel("date");changed()});
   ba.addEventListener("click",function(){forceAll=!forceAll;sset("all",forceAll?"1":"0");lbl();changed()});
   document.getElementById("dbg-reset").addEventListener("click",function(){opened={};sset("opened","{}");
-    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+"seen-")===0)localStorage.removeItem(k)})}catch(e){}changed()});
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+"seen-")===0||k.indexOf(NS+"val-")===0)localStorage.removeItem(k)})}catch(e){}changed()});
   document.getElementById("dbg-real").addEventListener("click",function(){override=null;sdel("date");di.value="";changed()});
   document.getElementById("dbg-clear").addEventListener("click",function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+"cover-")===0)localStorage.removeItem(k)})}catch(e){}location.reload()});
 }
@@ -389,6 +441,7 @@ return {
   isOpened:function(d){return !!opened[d]},
   markOpened:function(d){opened[d]=1;sset("opened",JSON.stringify(opened))},
   seen:function(k){return sget("seen-"+k)==="1"},markSeen:function(k){sset("seen-"+k,"1")},
+  val:function(k,v){if(v===undefined)return sget("val-"+k);sset("val-"+k,String(v))},
   fillCover:fillCover,onChange:function(f){listeners.push(f)},mountDebug:mountDebug
 };
 })();
@@ -468,6 +521,7 @@ function lockedErr(d){
 }
 function openFile(d,first){
   var it=D[d-1];
+  if(first&&pfjDue(d))return pfJeu(d,function(){ADV.markSeen("pfjeu");openFile(d,true)});
   if(first){
     ADV.markOpened(d);
     show(bar("Ouverture de la case "+d)+'<div class="body"><span style="color:#1e5a8a;font-size:15px">Préparation de '+(it.type==="track"?"ton morceau du jour":"ton album du jour")+'…</span><div class="prog"><i id="pb"></i></div><span id="pt" style="color:#555">Temps restant : environ 2 secondes</span></div><div class="foot"><button class="btn" data-close>Annuler</button></div>');
@@ -480,12 +534,14 @@ function openFile(d,first){
     setTimeout(step,200);
   } else player(d,it);
 }
-/* ---------- surprises des lundis (case du 1er et du 2e lundi de décembre) ---------- */
+/* ---------- surprises : Oklou le 1er décembre, Clairo le 1er lundi ---------- */
+var LUNDIS=[];for(var dl=1;dl<=25;dl++)if(new Date(ADV.YEAR,11,dl).getDay()===1)LUNDIS.push(dl);
+// Oklou le 1er décembre, Clairo le 1er lundi du mois
+var CLAIRO=LUNDIS[0]===1?LUNDIS[1]:LUNDIS[0];
 var SURPRISES=(function(){
-  var lundis=[],s={};
-  for(var d=1;d<=25;d++)if(new Date(ADV.YEAR,11,d).getDay()===1)lundis.push(d);
-  s[lundis[0]]={key:"oklou",img:"noel.png",r:2048/1934,title:"Oklou de Noël",text:"te souhaite un bon lundi",bangs:3,btn:"Merci Oklou ! 🎄"};
-  s[lundis[1]]={key:"clairo",img:"noel2.png",r:1036/776,title:"Clairo de Noël",text:"te souhaite un bon lundi",bangs:2,btn:"Merci Clairo ! 🎄",
+  var s={};
+  s[1]={key:"oklou",img:"noel.png",r:2048/1934,title:"Oklou de Noël",text:"te souhaite un joyeux mois de décembre",bangs:3,btn:"Merci Oklou ! 🎄"};
+  s[CLAIRO]={key:"clairo",img:"noel2.png",r:1036/776,title:"Clairo de Noël",text:"te souhaite une bonne semaine",bangs:2,btn:"Merci Clairo ! 🎄",
     say:{x:55,y:51,btn:"Au secours ! 😱",text:"Attention, le Père Fouettard rôde dans les parages !!!",html:"Attention, le <b>Père Fouettard</b> rôde dans les parages&nbsp;!!!"}};
   return s;
 })();
@@ -547,31 +603,111 @@ function surprise(cfg,done){
   }
   function key(e){if(e.key==="Escape")end();else if(e.key==="Tab"){e.preventDefault();go.focus()}}
   function end(){if(fin)return;fin=true;document.removeEventListener("keydown",key);ov.classList.add("bye");
-    setTimeout(function(){stop();ov.remove();var g=grid.children[0];if(g)g.focus({preventScroll:true});if(done)done();pfArm()},calm?0:560)}
+    setTimeout(function(){stop();ov.remove();var g=grid.children[0];if(g)g.focus({preventScroll:true});if(done)done()},calm?0:560)}
   wait((t1+.3)*1000);
   ov.addEventListener("click",next);document.addEventListener("keydown",key);
   go.focus({preventScroll:true});
 }
-/* ---------- Père Fouettard : une fois le message de Clairo vu, chaque clic a une petite chance de le faire surgir ---------- */
-var PF={imgs:["perefouettard.png","perefouettard2.png","perefouettard3.png","perefouettard4.png"],chance:.1},pfPics=null;
-function pfOn(){return ADV.seen("clairo")}
-function pfArm(){if(pfPics||!pfOn())return;pfPics=PF.imgs.map(function(src){var i=new Image();i.src=src;return i})}
-function fouettard(src){
-  var pf=document.createElement("div"),can=false,fin=false;pf.className="pf";
-  pf.setAttribute("role","alertdialog");pf.setAttribute("aria-modal","true");pf.setAttribute("aria-label","Attention, voici le Père Fouettard");
-  pf.innerHTML='<div class="pf-card"><div class="pf-t pf-t1">ATTENTION</div><img alt="" src="'+src+'"><div class="pf-t pf-t2">VOICI LE PÈRE FOUETTARD</div></div>';
+/* ---------- une seule fois dans le mois, au clic sur une case : « OH NON VOICI LE PÈRE FOUETTARD »,
+   son message (il a boulotté le contenu du jour), puis le mini-jeu TapeFouettard.exe pour le récupérer.
+   Jour tiré au hasard entre le lendemain du message de Clairo et le 21 ; si elle saute ce jour-là, ça tombe sur la case suivante qu'elle ouvre. */
+function pfAlerte(src,next){
+  var pf=document.createElement("div"),can=false,fin=false;pf.className="pf pfa";
+  pf.setAttribute("role","alertdialog");pf.setAttribute("aria-modal","true");pf.setAttribute("aria-label","Oh non, voici le Père Fouettard");
+  pf.innerHTML='<div class="pf-card"><div class="pf-t pf-t1">OH NON</div><img alt="" src="'+src+'"><div class="pf-t pf-t2">VOICI LE PÈRE FOUETTARD</div></div>'+
+    '<div class="pf-hint">▶ touche l\'écran</div>';
   document.body.appendChild(pf);
   setTimeout(function(){can=true},700);
-  function bye(){if(!can||fin)return;fin=true;document.removeEventListener("keydown",key,true);pf.classList.add("bye");setTimeout(function(){pf.remove()},300)}
-  function key(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();can=true;bye()}else if(e.key==="Tab")e.preventDefault()}
-  pf.addEventListener("click",bye);document.addEventListener("keydown",key,true);
+  // le panneau suivant s'affiche par-dessus avant qu'on retire celui-ci (pas de flash)
+  function bye(go){if(fin)return;fin=true;document.removeEventListener("keydown",key,true);if(go)next();setTimeout(function(){pf.remove()},go?200:0)}
+  function key(e){if(e.key==="Escape"){e.preventDefault();bye(false)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();bye(true)}else if(e.key==="Tab")e.preventDefault()}
+  pf.addEventListener("click",function(){if(can)bye(true)});document.addEventListener("keydown",key,true);
 }
-document.addEventListener("click",function(){
-  if(!pfOn()||document.querySelector(".ok,.pf")||Math.random()>=PF.chance)return;
-  pfArm();
-  var ok=pfPics.filter(function(i){return i.complete&&i.naturalWidth>0});
-  if(ok.length)fouettard(ok[Math.random()*ok.length|0].src);
-});
+var PFJ_FROM=CLAIRO+1,PFJ_TO=24;
+function pfjDay(){var v=+ADV.val("pfjour");if(!(v>=PFJ_FROM&&v<=PFJ_TO)){v=PFJ_FROM+Math.floor(Math.random()*(Math.max(PFJ_FROM,Math.min(21,PFJ_TO))-PFJ_FROM+1));ADV.val("pfjour",v)}return v}
+function pfjDue(d){return d>=pfjDay()&&d<=PFJ_TO&&!ADV.seen("pfjeu")}
+function pfjWhat(d){return (D[d-1].type||"album")==="track"?"morceau":"album"}
+function pfJeu(d,done){
+  var src=["perefouettard2.png","perefouettard3.png"][Math.random()*2|0],im=new Image();im.src="perefouettard.png";   // précharge la suite
+  pfAlerte(src,function(){pfMessage(d,done)});
+}
+function pfMessage(d,done){
+  var what=pfjWhat(d),k=0;
+  var txt="Bonjour Capucine, ne compte pas sur ton "+what+", je l'ai boulotté pour tenir.",ps="PS : c'était très bon";
+  function typ(s){return s.split("").map(function(c){return c===" "?" ":'<span class="pfj-k" style="--k:'+(k++)+'">'+c+'</span>'}).join("")}
+  var body=typ(txt)+'<span class="pfj-ps">'+typ(ps)+' <span class="pfj-k" style="--k:'+(k++)+'">😋</span></span>',te=.9+k*.028+.25;
+  var ov=document.createElement("div");ov.className="pf pfj";ov.style.setProperty("--te",te.toFixed(2)+"s");
+  ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Le Père Fouettard : "+txt+" "+ps);
+  ov.innerHTML='<div class="pfj-in"><div class="pf-card"><img alt="" src="perefouettard.png"></div>'+
+    '<div class="pfj-bub" aria-hidden="true">'+body+'<svg class="tail" viewBox="0 0 30 27" preserveAspectRatio="none"><path d="M8 0L3 27H27Z" fill="#fff"/>'+
+    '<path d="M3 27L8 0L27 27" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></div>'+
+    '<button class="btn pfj-go">🔨 Rends-moi mon '+what+' !</button></div>';
+  document.body.appendChild(ov);
+  var go=ov.querySelector(".pfj-go"),ready=false;setTimeout(function(){ready=true},te*1000);
+  function key(e){if(e.key==="Escape"){document.removeEventListener("keydown",key);ov.remove()}else if(e.key==="Tab"){e.preventDefault();go.focus()}}
+  ov.addEventListener("click",function(e){
+    if(!ready){ov.classList.add("skip");ready=true;return}   // 1er clic pendant le texte : on affiche tout
+    if(e.target.closest(".pfj-go")){document.removeEventListener("keydown",key);ov.remove();tapeFouettard(what,done)}
+  });
+  document.addEventListener("keydown",key);go.focus({preventScroll:true});
+}
+function tapeFouettard(what,done){
+  var NEED=8,hits=0,cur=-1,tUp=null,tNext=null,over=false;
+  var POW=["BONK !","PAF !","BOING !","TCHAC !","POUF !","KLONK !"],AIE=["Aïe !","Ouille !","Pas la tête !","Mon crâne !","Arrête !","Ouïe ouïe ouïe !"],
+      NAR=["Hé hé, raté !","Trop lente !","Même pas mal !","Miam, ton "+what+"…","Nananère !"];
+  function pick(a){return a[Math.random()*a.length|0]}
+  var holes="";for(var i=0;i<9;i++)holes+='<button class="pfg-hole" aria-label="Trou '+(i+1)+'"><span class="pfg-mask"><span class="pfg-mole"></span></span></button>';
+  var ov=document.createElement("div");ov.className="pf pfg";
+  ov.innerHTML='<div class="win pfg-win" role="dialog" aria-modal="true" aria-label="TapeFouettard" tabindex="-1">'+bar("TapeFouettard.exe")+
+    '<div class="body"><div class="pfg-top">Tape le Père Fouettard sur la tête 🔨<br>pour qu\'il rende ton '+what+' !</div>'+
+    '<div class="pfg-hud"><span>Coups : <b class="pfg-n">0</b> / '+NEED+'</span><div class="pfg-life" title="Résistance du Père Fouettard"><i></i></div></div>'+
+    '<div class="pfg-say" aria-live="polite"></div><div class="pfg-board">'+holes+'</div></div></div>';
+  document.body.appendChild(ov);
+  var board=ov.querySelector(".pfg-board"),B=ov.querySelectorAll(".pfg-hole"),sayEl=ov.querySelector(".pfg-say"),body=ov.querySelector(".body");
+  board.style.cursor='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><text x="2" y="34" font-size="32">🔨</text></svg>')+'") 8 12, pointer';
+  function say(t){sayEl.innerHTML="<span></span>";sayEl.firstChild.textContent=t}
+  function fx(cls,txt,x,y,ms){var s=document.createElement("span");s.className=cls;s.textContent=txt;s.style.left=x+"px";s.style.top=y+"px";
+    s.style.setProperty("--r",(Math.random()*30-15)+"deg");board.appendChild(s);setTimeout(function(){s.remove()},ms)}
+  function pop(){if(over)return;var n;do{n=Math.random()*9|0}while(n===cur);cur=n;var h=B[n];h.classList.add("up");
+    tUp=setTimeout(function(){if(over||h.classList.contains("hit"))return;h.classList.remove("up");say(pick(NAR));tNext=setTimeout(pop,250+Math.random()*350)},Math.max(650,1150-hits*60))}
+  function bonk(h,x,y){
+    if(over||!h.classList.contains("up")||h.classList.contains("hit"))return;
+    clearTimeout(tUp);h.classList.add("hit");hits++;
+    ov.querySelector(".pfg-n").textContent=hits;ov.querySelector(".pfg-life i").style.width=(100-hits/NEED*100)+"%";
+    fx("pfg-pow",pick(POW),x,y,700);say(hits>=NEED?"Pitié !!!":pick(AIE));
+    setTimeout(function(){h.classList.remove("up","hit");if(hits>=NEED)gagne();else tNext=setTimeout(pop,280+Math.random()*300)},380);
+  }
+  board.addEventListener("pointerdown",function(e){
+    var r=board.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;fx("pfg-ham","🔨",x,y,400);
+    var h=e.target.closest(".pfg-hole");if(h)bonk(h,x,y);
+  });
+  board.addEventListener("click",function(e){   // clavier (Entrée/Espace sur un trou)
+    if(e.detail!==0)return;var h=e.target.closest(".pfg-hole");if(!h)return;
+    var r=board.getBoundingClientRect(),hr=h.getBoundingClientRect(),x=hr.left-r.left+hr.width/2,y=hr.top-r.top+hr.height/3;fx("pfg-ham","🔨",x,y,400);bonk(h,x,y);
+  });
+  function quitter(){over=true;clearTimeout(tUp);clearTimeout(tNext);document.removeEventListener("keydown",key);ov.remove()}
+  function key(e){if(e.key==="Escape")quitter()}
+  ov.querySelector("[data-close]").addEventListener("click",quitter);   // abandon : la case reste fermée, il reviendra
+  document.addEventListener("keydown",key);
+  function gagne(){
+    over=true;clearTimeout(tUp);clearTimeout(tNext);
+    body.innerHTML='<div class="pfg-ko"><span class="pfg-koh"></span><span class="pfg-zz">💫</span></div>'+
+      '<p class="pfg-wt">« AÏE AÏE AÏE ! Bon, d\'accord… je te le rends, ton '+what+'. »</p><div class="pfg-cd">'+(what==="album"?"💿":"🎵")+'</div>'+
+      '<p class="pfg-ws">Ton '+what+' est sauvé !</p>';
+    var f=document.createElement("div");f.className="foot";f.innerHTML='<button class="btn">Ouvrir ma case 🎁</button>';
+    ov.querySelector(".pfg-win").appendChild(f);
+    var b=f.querySelector(".btn");b.focus({preventScroll:true});
+    b.addEventListener("click",function(){document.removeEventListener("keydown",key);ov.remove();done()});
+  }
+  say("À toi de jouer !");ov.querySelector(".pfg-win").focus({preventScroll:true});
+  tNext=setTimeout(pop,900);
+}
+// en mode test : affiche dans le panneau le jour tiré au sort
+function pfjDebug(){
+  var dbgD=ADV.TEST&&document.getElementById("dbg-date");if(!dbgD)return;
+  var pfi=document.createElement("div");pfi.style.flexBasis="100%";dbgD.parentNode.appendChild(pfi);
+  setInterval(function(){pfi.textContent="Père Fouettard (texte + mini-jeu) : case "+pfjDay()+(ADV.seen("pfjeu")?" · déjà joué":"")},500);
+}
 function player(d,it){
   var sv=SURPRISES[d];
   if(sv&&!ADV.seen(sv.key)){ADV.markSeen(sv.key);close();return surprise(sv,function(){player(d,it)})}
@@ -588,7 +724,7 @@ document.getElementById("start").addEventListener("click",function(){
   var t=ADV.today(),d=t.getMonth()===11&&t.getFullYear()===ADV.YEAR?Math.min(t.getDate(),25):1;
   var el=grid.children[d-1];el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();
 });
-ADV.onChange(render);ADV.mountDebug();deco();render();pfArm();
+ADV.onChange(render);ADV.mountDebug();pfjDebug();deco();render();
 })();
 </script>
 </body>
